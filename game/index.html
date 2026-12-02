@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kebun Senja — Dusk Harvest</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #1d1426; }
+  body { display: flex; flex-direction: column; align-items: center; }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    touch-action: none;
+  }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Touch bar: only on small / touch screens, under the canvas. */
+  #touchbar { display: none; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; width: 100%; box-sizing: border-box; }
+  #touchbar button {
+    font: 700 15px "Trebuchet MS", Verdana, sans-serif;
+    color: #fff; background: #3f8f4f; border: 0; border-radius: 10px;
+    padding: 12px 16px; min-width: 64px;
+  }
+  #touchbar button.sleep { background: #6b5ce7; }
+  #touchbar button.sell { background: #e8a13c; color: #241a10; }
+  @media (max-width: 760px), (pointer: coarse) {
+    #touchbar { display: flex; }
+    #game { max-height: calc(100vh - 120px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Kebun Senja: gali bedeng, tanam benih, siram sampai tumbuh, dan panen sebelum musim berganti"></canvas>
+<div id="touchbar">
+  <button data-act="tool:till">Cangkul</button>
+  <button data-act="tool:plant">Tanam</button>
+  <button data-act="tool:water">Siram</button>
+  <button data-act="tool:harvest">Panen</button>
+  <button data-act="sell" class="sell">Jual</button>
+  <button data-act="sleep" class="sleep">Tidur</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
